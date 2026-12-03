@@ -1,8 +1,8 @@
 package com.example.firstsubmissionexpert.data.repositoryImpl
 
 import com.example.firstsubmissionexpert.data.datasource.ListEventDatasource
-import com.example.firstsubmissionexpert.domain.entity.EventDataEntity
-import com.example.firstsubmissionexpert.domain.entity.ListEventEntity
+import com.example.firstsubmissionexpert.domain.entity.list.EventDataEntity
+import com.example.firstsubmissionexpert.domain.entity.list.ListEventEntity
 import com.example.firstsubmissionexpert.domain.repository.ListEventRepository
 import retrofit2.HttpException
 

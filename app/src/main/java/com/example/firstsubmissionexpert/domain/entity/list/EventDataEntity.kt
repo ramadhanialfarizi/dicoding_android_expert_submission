@@ -1,4 +1,4 @@
-package com.example.firstsubmissionexpert.domain.entity
+package com.example.firstsubmissionexpert.domain.entity.list
 
 data class EventDataEntity(
     val id: Int? = null,

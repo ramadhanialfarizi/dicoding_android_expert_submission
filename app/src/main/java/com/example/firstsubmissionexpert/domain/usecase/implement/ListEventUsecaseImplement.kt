@@ -1,6 +1,6 @@
 package com.example.firstsubmissionexpert.domain.usecase.implement
 
-import com.example.firstsubmissionexpert.domain.entity.ListEventEntity
+import com.example.firstsubmissionexpert.domain.entity.list.ListEventEntity
 import com.example.firstsubmissionexpert.domain.repository.ListEventRepository
 import com.example.firstsubmissionexpert.domain.usecase.ListEventUsecase
 
