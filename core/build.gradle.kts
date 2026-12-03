@@ -41,8 +41,14 @@ dependencies {
     implementation(libs.logging.interceptor)
 
     // Moshi
-    implementation(libs.converter.moshi)
-    implementation(libs.moshi.kotlin)
+    api(libs.converter.moshi)
+    api(libs.moshi.kotlin)
+    /**
+     * kenapa menggunakan api bukan implementation?
+     * karena agar bisa di ekspose dan digunakan oleh module app
+     * atau aplikasi yang mengkonsumsi modul core
+     * */
+
 
     // Coroutines
     implementation(libs.kotlinx.coroutines.android)
