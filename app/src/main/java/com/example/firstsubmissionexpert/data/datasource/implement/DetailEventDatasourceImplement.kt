@@ -37,6 +37,6 @@ class DetailEventDatasourceImplement(private val detailEventApi: DetailEventApi)
     }
 
     companion object {
-        private val TAG = "DetailEventDatasouceImplement"
+        private const val TAG = "DetailEventDatasouceImplement"
     }
 }

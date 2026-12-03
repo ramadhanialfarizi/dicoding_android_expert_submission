@@ -36,6 +36,6 @@ class ListEventDatasourceImplement(private val listEventApi: ListEventApi) : Lis
     }
 
     companion object {
-        private val TAG = "ListEventDatasourceImplement"
+        private const val TAG = "ListEventDatasourceImplement"
     }
 }
