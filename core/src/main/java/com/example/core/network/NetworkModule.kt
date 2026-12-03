@@ -1,0 +1,51 @@
+package com.example.core.network
+
+import com.example.core.BuildConfig
+import com.squareup.moshi.Moshi
+import okhttp3.Interceptor
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
+import retrofit2.Retrofit
+import retrofit2.converter.moshi.MoshiConverterFactory
+
+object NetworkModule {
+    private val moshi = Moshi.Builder().build()
+
+    private val logging = HttpLoggingInterceptor { message ->
+        val prefix = when {
+            message.startsWith("-->") -> "REQUEST"
+            message.startsWith("<--") -> "RESPONSE"
+            message.contains(":") -> "HEADER"
+            else -> "LOG"
+        }
+        android.util.Log.d("NetworkModule", "$prefix: $message")
+    }.apply {
+        level = if (BuildConfig.DEBUG) {
+            HttpLoggingInterceptor.Level.BODY
+        } else {
+            HttpLoggingInterceptor.Level.NONE
+        }
+    }
+
+    private val headerInterceptor = Interceptor { chain ->
+        val request = chain.request()
+            .newBuilder()
+            .addHeader("Content-Type", "application/json")
+            .addHeader("Accept", "application/json")
+            .build()
+
+        chain.proceed(request)
+    }
+
+    private val client =
+        OkHttpClient.Builder().addInterceptor(headerInterceptor).addInterceptor(logging).build()
+
+    val api: Retrofit =
+        Retrofit.Builder()
+            .baseUrl(BuildConfig.BASE_URL)
+            .client(client)
+            .addConverterFactory(
+                MoshiConverterFactory.create(moshi)
+            )
+            .build()
+}
