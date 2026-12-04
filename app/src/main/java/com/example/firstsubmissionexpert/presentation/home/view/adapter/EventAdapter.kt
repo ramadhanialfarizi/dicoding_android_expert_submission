@@ -1,4 +1,4 @@
-package com.example.firstsubmissionexpert.presentation.home.adapter
+package com.example.firstsubmissionexpert.presentation.home.view.adapter
 
 import android.annotation.SuppressLint
 import android.view.LayoutInflater

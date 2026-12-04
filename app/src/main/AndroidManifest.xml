@@ -13,7 +13,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FirstSubmissionExpert">
         <activity
-            android:name=".MainActivity"
+            android:name=".presentation.home.view.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -22,6 +22,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".presentation.detail.view.DetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

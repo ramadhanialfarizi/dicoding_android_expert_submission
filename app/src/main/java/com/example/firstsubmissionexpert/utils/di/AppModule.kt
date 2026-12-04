@@ -17,6 +17,7 @@ import com.example.firstsubmissionexpert.presentation.home.viewmodel.OldEventVie
 import com.example.firstsubmissionexpert.data.datasource.api.ListEventApi
 import com.example.firstsubmissionexpert.data.datasource.api.DetailEventApi
 import com.example.core.network.NetworkModule
+import com.example.firstsubmissionexpert.presentation.detail.viewmodel.DetailViewmodel
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
 
@@ -53,4 +54,5 @@ val usecaseModule = module {
 val viewModelModule = module {
     viewModel { LatestEventViewmodel(get()) }
     viewModel { OldEventViewmodel(get()) }
+    viewModel { DetailViewmodel(get()) }
 }

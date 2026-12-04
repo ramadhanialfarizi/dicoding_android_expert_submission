@@ -1,4 +1,4 @@
-package com.example.firstsubmissionexpert
+package com.example.firstsubmissionexpert.presentation.home.view
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
@@ -6,9 +6,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
+import com.example.firstsubmissionexpert.R
 import com.example.firstsubmissionexpert.databinding.ActivityMainBinding
-import com.example.firstsubmissionexpert.presentation.home.view.LatestEventFragment
-import com.example.firstsubmissionexpert.presentation.home.view.OldEventFragment
+import com.example.firstsubmissionexpert.presentation.home.view.fragment.LatestEventFragment
+import com.example.firstsubmissionexpert.presentation.home.view.fragment.OldEventFragment
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding

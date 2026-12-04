@@ -1,4 +1,4 @@
-package com.example.firstsubmissionexpert.presentation.home.view
+package com.example.firstsubmissionexpert.presentation.home.view.fragment
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -10,7 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.firstsubmissionexpert.databinding.FragmentOldEventBinding
-import com.example.firstsubmissionexpert.presentation.home.adapter.EventAdapter
+import com.example.firstsubmissionexpert.presentation.home.view.adapter.EventAdapter
 import com.example.firstsubmissionexpert.presentation.home.viewmodel.OldEventViewmodel
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -51,7 +51,7 @@ class OldEventFragment : Fragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.listEventState.collect { state ->
                     binding.progressBar.visibility = if (state.isLoading) View.VISIBLE else View.GONE
-                    
+
                     if (state.isError || state.listEvents.isNullOrEmpty()) {
                         binding.tvMessage.visibility = View.VISIBLE
                         binding.tvMessage.text = state.message
