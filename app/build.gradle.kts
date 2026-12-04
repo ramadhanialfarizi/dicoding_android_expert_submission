@@ -43,4 +43,10 @@ dependencies {
 
     // from module core
     implementation(project(":core"))
+
+    // RxKotlin
+    implementation(libs.rxjava)
+    implementation(libs.rxandroid)
+    implementation(libs.rxkotlin)
+    implementation(libs.kotlinx.coroutines.rx3)
 }
