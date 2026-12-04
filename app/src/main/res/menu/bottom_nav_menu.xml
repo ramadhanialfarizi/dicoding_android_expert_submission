@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/latestEventFragment"
+        android:icon="@android:drawable/ic_menu_today"
+        android:title="Latest Event" />
+    <item
+        android:id="@+id/oldEventFragment"
+        android:icon="@android:drawable/ic_menu_recent_history"
+        android:title="Old Event" />
+</menu>

@@ -14,6 +14,9 @@ import com.example.firstsubmissionexpert.domain.usecase.implement.DetailEventUse
 import com.example.firstsubmissionexpert.domain.usecase.implement.ListEventUsecaseImplement
 import com.example.firstsubmissionexpert.presentation.home.viewmodel.LatestEventViewmodel
 import com.example.firstsubmissionexpert.presentation.home.viewmodel.OldEventViewmodel
+import com.example.firstsubmissionexpert.data.datasource.api.ListEventApi
+import com.example.firstsubmissionexpert.data.datasource.api.DetailEventApi
+import com.example.core.network.NetworkModule
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
 
@@ -22,6 +25,11 @@ import org.koin.dsl.module
  * Factory -> Koin akan membuat instance baru setiap kali di-inject
  * viewModel -> untuk inject viewModel
  * */
+
+val apiModule = module {
+    single { NetworkModule.api.create(ListEventApi::class.java) }
+    single { NetworkModule.api.create(DetailEventApi::class.java) }
+}
 
 val datasourceModule = module {
     single {

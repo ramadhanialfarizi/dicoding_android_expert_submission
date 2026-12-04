@@ -13,7 +13,7 @@ android {
         minSdk = 24
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "BASE_URL", "\"https://example.com/\"")
+        buildConfigField("String", "BASE_URL", "\"https://event-api.dicoding.dev/\"")
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
