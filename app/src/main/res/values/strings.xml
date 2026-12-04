@@ -1,5 +1,11 @@
 <resources>
     <string name="app_name">FirstSubmissionExpert</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="event_owner">Penyelenggara: %1$s</string>
+    <string name="event_city">Kota: %1$s</string>
+    <string name="event_time">Waktu: %1$s - %2$s</string>
+    <string name="event_quota">Sisa Kuota: %1$d</string>
+    <string name="summary_header">Ringkasan Event</string>
+    <string name="description_header">Deskripsi Event</string>
+    <string name="open_link">Buka Link Event</string>
+    <string name="event_cover">Event Cover</string>
 </resources>

@@ -8,6 +8,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import com.example.firstsubmissionexpert.R
 import com.example.firstsubmissionexpert.databinding.ActivityMainBinding
+import com.example.firstsubmissionexpert.presentation.detail.view.DetailActivity
 import com.example.firstsubmissionexpert.presentation.home.view.fragment.LatestEventFragment
 import com.example.firstsubmissionexpert.presentation.home.view.fragment.OldEventFragment
 
@@ -44,6 +45,10 @@ class MainActivity : AppCompatActivity() {
                 else -> false
             }
         }
+    }
+
+    fun navigateToDetail(eventId: Int) {
+        DetailActivity.start(this, eventId)
     }
 
     private fun loadFragment(fragment: Fragment) {

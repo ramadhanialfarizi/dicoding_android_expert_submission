@@ -10,6 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.firstsubmissionexpert.databinding.FragmentLatestEventBinding
+import com.example.firstsubmissionexpert.presentation.home.view.MainActivity
 import com.example.firstsubmissionexpert.presentation.home.view.adapter.EventAdapter
 import com.example.firstsubmissionexpert.presentation.home.viewmodel.LatestEventViewmodel
 import kotlinx.coroutines.launch
@@ -39,7 +40,13 @@ class LatestEventFragment : Fragment() {
     }
 
     private fun setupRecyclerView() {
-        eventAdapter = EventAdapter()
+        eventAdapter = EventAdapter().apply {
+            onItemClick = { event ->
+                event.id?.let { eventId ->
+                    (activity as? MainActivity)?.navigateToDetail(eventId)
+                }
+            }
+        }
         binding.rvEvents.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = eventAdapter

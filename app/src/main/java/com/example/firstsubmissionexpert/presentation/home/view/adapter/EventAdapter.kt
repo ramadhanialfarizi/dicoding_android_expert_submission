@@ -11,6 +11,7 @@ import com.example.firstsubmissionexpert.domain.entity.list.EventDataEntity
 class EventAdapter : RecyclerView.Adapter<EventAdapter.EventViewHolder>() {
 
     private val eventList = mutableListOf<EventDataEntity>()
+    var onItemClick: ((EventDataEntity) -> Unit)? = null
 
     @SuppressLint("NotifyDataSetChanged")
     fun submitList(list: List<EventDataEntity>) {
@@ -39,6 +40,10 @@ class EventAdapter : RecyclerView.Adapter<EventAdapter.EventViewHolder>() {
                 Glide.with(itemView.context)
                     .load(event.imageLogo)
                     .into(ivEventLogo)
+
+                root.setOnClickListener {
+                    onItemClick?.invoke(event)
+                }
             }
         }
     }

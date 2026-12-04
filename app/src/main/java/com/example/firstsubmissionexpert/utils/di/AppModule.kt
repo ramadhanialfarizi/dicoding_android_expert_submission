@@ -54,5 +54,5 @@ val usecaseModule = module {
 val viewModelModule = module {
     viewModel { LatestEventViewmodel(get()) }
     viewModel { OldEventViewmodel(get()) }
-    viewModel { DetailViewmodel(get()) }
+    viewModel { (id: Int) -> DetailViewmodel(get(), id) }
 }
