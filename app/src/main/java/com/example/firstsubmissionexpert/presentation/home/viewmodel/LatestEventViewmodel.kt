@@ -2,7 +2,7 @@ package com.example.firstsubmissionexpert.presentation.home.viewmodel
 
 import androidx.lifecycle.ViewModel
 import com.example.firstsubmissionexpert.domain.usecase.ListEventUsecase
-import com.example.firstsubmissionexpert.presentation.home.state.OldEventState
+import com.example.firstsubmissionexpert.presentation.home.model.OldEventState
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.disposables.CompositeDisposable
 import io.reactivex.rxjava3.kotlin.addTo

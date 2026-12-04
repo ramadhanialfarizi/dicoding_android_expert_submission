@@ -1,4 +1,4 @@
-package com.example.firstsubmissionexpert.presentation.home.state
+package com.example.firstsubmissionexpert.presentation.home.model
 
 import com.example.firstsubmissionexpert.domain.entity.list.EventDataEntity
 
