@@ -1,0 +1,48 @@
+package com.example.firstsubmissionexpert.utils.di
+
+import com.example.firstsubmissionexpert.data.datasource.DetailEventDatasouce
+import com.example.firstsubmissionexpert.data.datasource.ListEventDatasource
+import com.example.firstsubmissionexpert.data.datasource.implement.DetailEventDatasourceImplement
+import com.example.firstsubmissionexpert.data.datasource.implement.ListEventDatasourceImplement
+import com.example.firstsubmissionexpert.data.repositoryImpl.DetailEventRepositoryImplement
+import com.example.firstsubmissionexpert.data.repositoryImpl.ListEventRepositoryImplement
+import com.example.firstsubmissionexpert.domain.repository.DetailEventRepository
+import com.example.firstsubmissionexpert.domain.repository.ListEventRepository
+import com.example.firstsubmissionexpert.domain.usecase.DetailEventUsecase
+import com.example.firstsubmissionexpert.domain.usecase.ListEventUsecase
+import com.example.firstsubmissionexpert.domain.usecase.implement.DetailEventUsecaseImplement
+import com.example.firstsubmissionexpert.domain.usecase.implement.ListEventUsecaseImplement
+import com.example.firstsubmissionexpert.presentation.home.viewmodel.LatestEventViewmodel
+import com.example.firstsubmissionexpert.presentation.home.viewmodel.OldEventViewmodel
+import org.koin.androidx.viewmodel.dsl.viewModel
+import org.koin.dsl.module
+
+/**
+ * Single -> untuk Singleton
+ * Factory -> Koin akan membuat instance baru setiap kali di-inject
+ * viewModel -> untuk inject viewModel
+ * */
+
+val datasourceModule = module {
+    single {
+        ListEventDatasourceImplement(get()) as ListEventDatasource
+    }
+    single {
+        DetailEventDatasourceImplement(get()) as DetailEventDatasouce
+    }
+}
+
+val repositoryModule = module {
+    single { ListEventRepositoryImplement(get()) as ListEventRepository }
+    single { DetailEventRepositoryImplement(get()) as DetailEventRepository }
+}
+
+val usecaseModule = module {
+    factory { ListEventUsecaseImplement(get()) as ListEventUsecase }
+    factory { DetailEventUsecaseImplement(get()) as DetailEventUsecase }
+}
+
+val viewModelModule = module {
+    viewModel { LatestEventViewmodel(get()) }
+    viewModel { OldEventViewmodel(get()) }
+}
