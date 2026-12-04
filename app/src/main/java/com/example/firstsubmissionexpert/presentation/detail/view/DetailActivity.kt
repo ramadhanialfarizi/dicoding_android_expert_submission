@@ -4,12 +4,14 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
 import androidx.core.text.HtmlCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -38,10 +40,17 @@ class DetailActivity : AppCompatActivity() {
         binding = ActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { _, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            binding.appBarLayout.setPadding(0, systemBars.top, 0, 0)
+            binding.btnOpenLink.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                bottomMargin = systemBars.bottom + (16 * resources.displayMetrics.density).toInt()
+            }
             insets
+        }
+
+        binding.toolbar.setNavigationOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
         }
 
         observeViewModel()
@@ -57,15 +66,18 @@ class DetailActivity : AppCompatActivity() {
                         binding.tvErrorMessage.visibility = View.VISIBLE
                         binding.tvErrorMessage.text = state.message
                         binding.svContent.visibility = View.GONE
+                        binding.btnOpenLink.visibility = View.GONE
                     } else {
                         binding.tvErrorMessage.visibility = View.GONE
                         if (state.data != null) {
                             binding.svContent.visibility = View.VISIBLE
+                            binding.btnOpenLink.visibility = View.VISIBLE
                             bindDetailData(state.data)
                         } else if (!state.isLoading) {
                             binding.tvErrorMessage.visibility = View.VISIBLE
                             binding.tvErrorMessage.text = state.message.ifEmpty { "Data tidak ditemukan" }
                             binding.svContent.visibility = View.GONE
+                            binding.btnOpenLink.visibility = View.GONE
                         }
                     }
                 }
@@ -92,7 +104,7 @@ class DetailActivity : AppCompatActivity() {
             tvEventSummary.text = data.summary.orEmpty()
             tvEventDescription.text = HtmlCompat.fromHtml(
                 data.description.orEmpty(),
-                HtmlCompat.FROM_HTML_MODE_COMPACT
+                HtmlCompat.FROM_HTML_MODE_COMPACT,
             )
 
             btnOpenLink.setOnClickListener {
