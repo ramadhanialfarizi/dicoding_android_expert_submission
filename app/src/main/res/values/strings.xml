@@ -9,4 +9,5 @@
     <string name="open_link">Buka Link Event</string>
     <string name="event_cover">Event Cover</string>
     <string name="detail_event">Detail Event</string>
+    <string name="title_favorite">Favorite</string>
 </resources>
