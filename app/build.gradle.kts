@@ -66,4 +66,7 @@ dependencies {
 
     // Glide
     implementation(libs.glide)
+
+    // Play Feature Delivery
+    implementation(libs.play.feature.delivery.ktx)
 }

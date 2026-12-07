@@ -8,4 +8,8 @@
         android:id="@+id/oldEventFragment"
         android:icon="@android:drawable/ic_menu_recent_history"
         android:title="Old Event" />
+    <item
+        android:id="@+id/favoriteEventFragment"
+        android:icon="@android:drawable/btn_star_big_on"
+        android:title="@string/title_favorite" />
 </menu>

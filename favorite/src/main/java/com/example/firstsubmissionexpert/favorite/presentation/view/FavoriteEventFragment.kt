@@ -28,11 +28,7 @@ class FavoriteEventFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        try {
-            loadKoinModules(favoriteModule)
-        } catch (e: Exception) {
-            // Module might already be loaded
-        }
+        loadFavoriteModuleOnce
     }
 
     override fun onCreateView(
@@ -87,5 +83,11 @@ class FavoriteEventFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    companion object {
+        private val loadFavoriteModuleOnce by lazy {
+            loadKoinModules(favoriteModule)
+        }
     }
 }

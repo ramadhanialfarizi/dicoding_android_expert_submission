@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.dynamic.feature)
+    alias(libs.plugins.ksp)
 }
 android {
     namespace = "com.example.firstsubmissionexpert.favorite"
@@ -40,6 +41,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.koin.android)
     implementation(libs.glide)
+    ksp(libs.androidx.room.compiler)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
