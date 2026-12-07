@@ -1,9 +1,9 @@
 package com.example.firstsubmissionexpert.utils.di
 
-import com.example.firstsubmissionexpert.data.datasource.DetailEventDatasouce
-import com.example.firstsubmissionexpert.data.datasource.ListEventDatasource
-import com.example.firstsubmissionexpert.data.datasource.implement.DetailEventDatasourceImplement
-import com.example.firstsubmissionexpert.data.datasource.implement.ListEventDatasourceImplement
+import com.example.firstsubmissionexpert.data.datasource.remote.DetailEventDatasouce
+import com.example.firstsubmissionexpert.data.datasource.remote.ListEventDatasource
+import com.example.firstsubmissionexpert.data.datasource.remote.implement.DetailEventDatasourceImplement
+import com.example.firstsubmissionexpert.data.datasource.remote.implement.ListEventDatasourceImplement
 import com.example.firstsubmissionexpert.data.repositoryImpl.DetailEventRepositoryImplement
 import com.example.firstsubmissionexpert.data.repositoryImpl.ListEventRepositoryImplement
 import com.example.firstsubmissionexpert.domain.repository.DetailEventRepository
@@ -14,8 +14,8 @@ import com.example.firstsubmissionexpert.domain.usecase.implement.DetailEventUse
 import com.example.firstsubmissionexpert.domain.usecase.implement.ListEventUsecaseImplement
 import com.example.firstsubmissionexpert.presentation.home.viewmodel.LatestEventViewmodel
 import com.example.firstsubmissionexpert.presentation.home.viewmodel.OldEventViewmodel
-import com.example.firstsubmissionexpert.data.datasource.api.ListEventApi
-import com.example.firstsubmissionexpert.data.datasource.api.DetailEventApi
+import com.example.firstsubmissionexpert.data.datasource.remote.api.ListEventApi
+import com.example.firstsubmissionexpert.data.datasource.remote.api.DetailEventApi
 import com.example.core.network.NetworkModule
 import com.example.firstsubmissionexpert.presentation.detail.viewmodel.DetailViewmodel
 import org.koin.androidx.viewmodel.dsl.viewModel

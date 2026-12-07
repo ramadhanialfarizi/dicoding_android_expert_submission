@@ -1,4 +1,4 @@
-package com.example.firstsubmissionexpert.data.datasource
+package com.example.firstsubmissionexpert.data.datasource.remote
 
 import com.example.firstsubmissionexpert.data.dto.DetailEventResponse
 

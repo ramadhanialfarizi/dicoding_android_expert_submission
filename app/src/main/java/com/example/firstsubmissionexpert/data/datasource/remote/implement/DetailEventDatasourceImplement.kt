@@ -1,9 +1,9 @@
-package com.example.firstsubmissionexpert.data.datasource.implement
+package com.example.firstsubmissionexpert.data.datasource.remote.implement
 
 import android.util.Log
 import com.example.core.BuildConfig
-import com.example.firstsubmissionexpert.data.datasource.api.DetailEventApi
-import com.example.firstsubmissionexpert.data.datasource.DetailEventDatasouce
+import com.example.firstsubmissionexpert.data.datasource.remote.api.DetailEventApi
+import com.example.firstsubmissionexpert.data.datasource.remote.DetailEventDatasouce
 import com.example.firstsubmissionexpert.data.dto.DetailEventResponse
 import retrofit2.HttpException
 

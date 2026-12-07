@@ -1,4 +1,4 @@
-package com.example.firstsubmissionexpert.data.datasource.api
+package com.example.firstsubmissionexpert.data.datasource.remote.api
 
 import com.example.firstsubmissionexpert.data.dto.ListEventResponse
 import com.example.firstsubmissionexpert.utils.Endpoint

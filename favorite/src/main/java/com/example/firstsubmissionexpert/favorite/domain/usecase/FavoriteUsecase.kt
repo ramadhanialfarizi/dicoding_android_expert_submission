@@ -5,11 +5,4 @@ import kotlinx.coroutines.flow.Flow
 
 interface FavoriteUsecase {
     fun getAllFavorite(): Flow<List<EventDataEntity>>
-
-    // This function bellow is switch to DetailLocalDatasource in app module
-//    suspend fun insertFavorite(data: EventDataEntity)
-//
-//    suspend fun deleteFavorite(data: EventDataEntity)
-//
-//    fun isFavorite(id: Int): Flow<Boolean>
 }

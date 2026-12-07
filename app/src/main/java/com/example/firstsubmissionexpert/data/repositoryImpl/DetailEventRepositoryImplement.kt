@@ -1,12 +1,18 @@
 package com.example.firstsubmissionexpert.data.repositoryImpl
 
-import com.example.firstsubmissionexpert.data.datasource.DetailEventDatasouce
+import com.example.firstsubmissionexpert.data.datasource.local.DetailEventLocalDatasource
+import com.example.firstsubmissionexpert.data.datasource.remote.DetailEventDatasouce
 import com.example.firstsubmissionexpert.domain.entity.detail.DetailEventDataEntity
 import com.example.firstsubmissionexpert.domain.entity.detail.DetailEventEntity
+import com.example.firstsubmissionexpert.domain.entity.list.EventDataEntity
 import com.example.firstsubmissionexpert.domain.repository.DetailEventRepository
+import kotlinx.coroutines.flow.Flow
 import retrofit2.HttpException
 
-class DetailEventRepositoryImplement(private val detailEventDatasouce: DetailEventDatasouce): DetailEventRepository {
+class DetailEventRepositoryImplement(
+    private val detailEventDatasouce: DetailEventDatasouce,
+    private val detailEventLocalDatasource: DetailEventLocalDatasource
+) : DetailEventRepository {
     override suspend fun getDetailEvent(eventId: Int): DetailEventEntity {
         try {
             val response = detailEventDatasouce.getEventDetail(
@@ -42,5 +48,17 @@ class DetailEventRepositoryImplement(private val detailEventDatasouce: DetailEve
         } catch (e: Exception) {
             throw e
         }
+    }
+
+    override suspend fun insertFavorite(data: EventDataEntity) {
+        detailEventLocalDatasource.insertFavorite(data)
+    }
+
+    override suspend fun deleteFavorite(data: EventDataEntity) {
+        detailEventLocalDatasource.deleteFavorite(data)
+    }
+
+    override fun isFavorite(id: Int): Flow<Boolean> {
+        return detailEventLocalDatasource.isFavorite(id)
     }
 }

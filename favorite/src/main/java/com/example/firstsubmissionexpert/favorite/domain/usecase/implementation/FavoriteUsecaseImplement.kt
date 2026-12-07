@@ -9,17 +9,4 @@ class FavoriteUsecaseImplement(private val favoriteRepository: FavoriteRepositor
     override fun getAllFavorite(): Flow<List<EventDataEntity>> {
         return favoriteRepository.getAllFavorite()
     }
-
-    // This function bellow is switch to DetailLocalDatasource in app module
-//    override suspend fun insertFavorite(data: EventDataEntity) {
-//        favoriteRepository.insertFavorite(data)
-//    }
-//
-//    override suspend fun deleteFavorite(data: EventDataEntity) {
-//        favoriteRepository.deleteFavorite(data)
-//    }
-//
-//    override fun isFavorite(id: Int): Flow<Boolean> {
-//        return favoriteRepository.isFavorite(id)
-//    }
 }

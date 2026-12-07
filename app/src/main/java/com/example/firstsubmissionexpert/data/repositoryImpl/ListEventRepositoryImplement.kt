@@ -1,6 +1,6 @@
 package com.example.firstsubmissionexpert.data.repositoryImpl
 
-import com.example.firstsubmissionexpert.data.datasource.ListEventDatasource
+import com.example.firstsubmissionexpert.data.datasource.remote.ListEventDatasource
 import com.example.firstsubmissionexpert.domain.entity.list.EventDataEntity
 import com.example.firstsubmissionexpert.domain.entity.list.ListEventEntity
 import com.example.firstsubmissionexpert.domain.repository.ListEventRepository

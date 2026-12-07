@@ -8,6 +8,13 @@ import androidx.room.Query
 import com.example.core.Constant
 import kotlinx.coroutines.flow.Flow
 
+
+/**
+ * this function bellow called on:
+ * - FavoriteLocalDatasource
+ * - DetailEventLocalDatasource
+ *
+ * */
 @Dao
 interface EventDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
