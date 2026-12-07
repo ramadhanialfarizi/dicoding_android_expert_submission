@@ -15,6 +15,7 @@ import com.example.firstsubmissionexpert.databinding.ActivityMainBinding
 import com.example.firstsubmissionexpert.presentation.detail.view.DetailActivity
 import com.example.firstsubmissionexpert.presentation.home.view.fragment.LatestEventFragment
 import com.example.firstsubmissionexpert.presentation.home.view.fragment.OldEventFragment
+import com.example.firstsubmissionexpert.presentation.home.view.fragment.SettingsFragment
 import com.google.android.play.core.splitcompat.SplitCompat
 import com.google.android.play.core.splitinstall.SplitInstallManager
 import com.google.android.play.core.splitinstall.SplitInstallManagerFactory
@@ -103,6 +104,10 @@ class MainActivity : AppCompatActivity() {
                 }
                 R.id.favoriteEventFragment -> {
                     installFavoriteModule()
+                }
+                R.id.settingsFragment -> {
+                    loadFragment(SettingsFragment())
+                    true
                 }
                 else -> false
             }
