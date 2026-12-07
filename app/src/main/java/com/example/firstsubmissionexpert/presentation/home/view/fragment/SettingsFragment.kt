@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -12,6 +11,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.firstsubmissionexpert.R
 import com.example.firstsubmissionexpert.databinding.FragmentSettingsBinding
 import com.example.firstsubmissionexpert.presentation.home.viewmodel.SettingsViewmodel
+import com.example.firstsubmissionexpert.utils.ThemeHelper
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -60,20 +60,9 @@ class SettingsFragment : Fragment() {
                     binding.tvDarkModeDesc.setText(
                         if (isDark) R.string.dark_mode_enabled else R.string.light_mode_enabled,
                     )
-                    applyTheme(isDark)
+                    ThemeHelper.applyTheme(isDark)
                 }
             }
-        }
-    }
-
-    private fun applyTheme(isDark: Boolean) {
-        val targetMode = if (isDark) {
-            AppCompatDelegate.MODE_NIGHT_YES
-        } else {
-            AppCompatDelegate.MODE_NIGHT_NO
-        }
-        if (AppCompatDelegate.getDefaultNightMode() != targetMode) {
-            AppCompatDelegate.setDefaultNightMode(targetMode)
         }
     }
 
