@@ -1,7 +1,13 @@
 package com.example.firstsubmissionexpert.utils.di
 
+import com.example.core.database.AppDatabase
+import com.example.core.network.NetworkModule
+import com.example.firstsubmissionexpert.data.datasource.local.DetailEventLocalDatasource
+import com.example.firstsubmissionexpert.data.datasource.local.implement.DetailEventLocalDatasourceImplement
 import com.example.firstsubmissionexpert.data.datasource.remote.DetailEventDatasouce
 import com.example.firstsubmissionexpert.data.datasource.remote.ListEventDatasource
+import com.example.firstsubmissionexpert.data.datasource.remote.api.DetailEventApi
+import com.example.firstsubmissionexpert.data.datasource.remote.api.ListEventApi
 import com.example.firstsubmissionexpert.data.datasource.remote.implement.DetailEventDatasourceImplement
 import com.example.firstsubmissionexpert.data.datasource.remote.implement.ListEventDatasourceImplement
 import com.example.firstsubmissionexpert.data.repositoryImpl.DetailEventRepositoryImplement
@@ -12,12 +18,9 @@ import com.example.firstsubmissionexpert.domain.usecase.DetailEventUsecase
 import com.example.firstsubmissionexpert.domain.usecase.ListEventUsecase
 import com.example.firstsubmissionexpert.domain.usecase.implement.DetailEventUsecaseImplement
 import com.example.firstsubmissionexpert.domain.usecase.implement.ListEventUsecaseImplement
+import com.example.firstsubmissionexpert.presentation.detail.viewmodel.DetailViewmodel
 import com.example.firstsubmissionexpert.presentation.home.viewmodel.LatestEventViewmodel
 import com.example.firstsubmissionexpert.presentation.home.viewmodel.OldEventViewmodel
-import com.example.firstsubmissionexpert.data.datasource.remote.api.ListEventApi
-import com.example.firstsubmissionexpert.data.datasource.remote.api.DetailEventApi
-import com.example.core.network.NetworkModule
-import com.example.firstsubmissionexpert.presentation.detail.viewmodel.DetailViewmodel
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
 
@@ -26,6 +29,10 @@ import org.koin.dsl.module
  * Factory -> Koin akan membuat instance baru setiap kali di-inject
  * viewModel -> untuk inject viewModel
  * */
+
+val databaseModule = module {
+    single { AppDatabase.getDatabase(get()).eventDao() }
+}
 
 val apiModule = module {
     single { NetworkModule.api.create(ListEventApi::class.java) }
@@ -39,11 +46,14 @@ val datasourceModule = module {
     single {
         DetailEventDatasourceImplement(get()) as DetailEventDatasouce
     }
+    single {
+        DetailEventLocalDatasourceImplement(get()) as DetailEventLocalDatasource
+    }
 }
 
 val repositoryModule = module {
     single { ListEventRepositoryImplement(get()) as ListEventRepository }
-    single { DetailEventRepositoryImplement(get()) as DetailEventRepository }
+    single { DetailEventRepositoryImplement(get(), get()) as DetailEventRepository }
 }
 
 val usecaseModule = module {

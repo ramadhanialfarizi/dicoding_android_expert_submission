@@ -18,10 +18,10 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface EventDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    fun insert(data: EventTable)
+    suspend fun insert(data: EventTable)
 
     @Delete
-    fun delete(event: EventTable)
+    suspend fun delete(event: EventTable)
 
     @Query("SELECT * from ${Constant.TABLE_NAME}")
     fun getAllEvents(): Flow<List<EventTable>>

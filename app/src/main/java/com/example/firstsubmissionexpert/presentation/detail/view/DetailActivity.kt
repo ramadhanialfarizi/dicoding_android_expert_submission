@@ -19,6 +19,7 @@ import com.bumptech.glide.Glide
 import com.example.firstsubmissionexpert.R
 import com.example.firstsubmissionexpert.databinding.ActivityDetailBinding
 import com.example.firstsubmissionexpert.domain.entity.detail.DetailEventDataEntity
+import com.example.firstsubmissionexpert.domain.entity.detail.DetailEventEntity
 import com.example.firstsubmissionexpert.presentation.detail.viewmodel.DetailViewmodel
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -59,28 +60,51 @@ class DetailActivity : AppCompatActivity() {
     private fun observeViewModel() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.detailEventState.collect { state ->
-                    binding.progressBar.visibility = if (state.isLoading) View.VISIBLE else View.GONE
+                launch {
+                    viewModel.detailEventState.collect { state ->
+                        binding.progressBar.visibility = if (state.isLoading) View.VISIBLE else View.GONE
 
-                    if (state.isError) {
-                        binding.tvErrorMessage.visibility = View.VISIBLE
-                        binding.tvErrorMessage.text = state.message
-                        binding.svContent.visibility = View.GONE
-                        binding.btnOpenLink.visibility = View.GONE
-                    } else {
-                        binding.tvErrorMessage.visibility = View.GONE
-                        if (state.data != null) {
-                            binding.svContent.visibility = View.VISIBLE
-                            binding.btnOpenLink.visibility = View.VISIBLE
-                            bindDetailData(state.data)
-                        } else if (!state.isLoading) {
+                        if (state.isError) {
                             binding.tvErrorMessage.visibility = View.VISIBLE
-                            binding.tvErrorMessage.text = state.message.ifEmpty { "Data tidak ditemukan" }
+                            binding.tvErrorMessage.text = state.message
                             binding.svContent.visibility = View.GONE
                             binding.btnOpenLink.visibility = View.GONE
+                            binding.fabFavorite.visibility = View.GONE
+                        } else {
+                            binding.tvErrorMessage.visibility = View.GONE
+                            if (state.data != null) {
+                                binding.svContent.visibility = View.VISIBLE
+                                binding.btnOpenLink.visibility = View.VISIBLE
+                                binding.fabFavorite.visibility = View.VISIBLE
+                                bindDetailData(state.data)
+                            } else if (!state.isLoading) {
+                                binding.tvErrorMessage.visibility = View.VISIBLE
+                                binding.tvErrorMessage.text = state.message.ifEmpty { "Data tidak ditemukan" }
+                                binding.svContent.visibility = View.GONE
+                                binding.btnOpenLink.visibility = View.GONE
+                                binding.fabFavorite.visibility = View.GONE
+                            }
                         }
                     }
                 }
+
+                launch {
+                    viewModel.isFavorite.collect { isFavorite ->
+                        updateFavoriteStatus(isFavorite)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun updateFavoriteStatus(isFavorite: Boolean) {
+        binding.fabFavorite.apply {
+            if (isFavorite) {
+                setImageResource(R.drawable.ic_favorite_filled)
+                contentDescription = getString(R.string.remove_from_favorite)
+            } else {
+                setImageResource(R.drawable.ic_favorite_border)
+                contentDescription = getString(R.string.add_to_favorite)
             }
         }
     }
@@ -114,6 +138,10 @@ class DetailActivity : AppCompatActivity() {
                         startActivity(intent)
                     }
                 }
+            }
+
+            fabFavorite.setOnClickListener {
+                viewModel.toggleFavorite(DetailEventEntity(data = data))
             }
         }
     }

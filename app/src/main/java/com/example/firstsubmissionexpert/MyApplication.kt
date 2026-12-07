@@ -2,11 +2,12 @@ package com.example.firstsubmissionexpert
 
 import android.app.Application
 import android.content.Context
+import com.example.firstsubmissionexpert.utils.di.apiModule
+import com.example.firstsubmissionexpert.utils.di.databaseModule
 import com.example.firstsubmissionexpert.utils.di.datasourceModule
 import com.example.firstsubmissionexpert.utils.di.repositoryModule
 import com.example.firstsubmissionexpert.utils.di.usecaseModule
 import com.example.firstsubmissionexpert.utils.di.viewModelModule
-import com.example.firstsubmissionexpert.utils.di.apiModule
 import com.google.android.play.core.splitcompat.SplitCompat
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
@@ -33,6 +34,7 @@ class MyApplication: Application() {
             androidContext(this@MyApplication)
             modules(
                 listOf(
+                    databaseModule,
                     apiModule,
                     datasourceModule,
                     repositoryModule,

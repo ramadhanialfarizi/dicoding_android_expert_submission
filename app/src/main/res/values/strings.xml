@@ -10,4 +10,6 @@
     <string name="event_cover">Event Cover</string>
     <string name="detail_event">Detail Event</string>
     <string name="title_favorite">Favorite</string>
+    <string name="add_to_favorite">Tambah ke Favorit</string>
+    <string name="remove_from_favorite">Hapus dari Favorit</string>
 </resources>
