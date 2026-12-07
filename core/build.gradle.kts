@@ -1,6 +1,15 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.ksp)
+}
+
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    val contents = providers.fileContents(rootProject.layout.projectDirectory.file("local.properties")).asBytes.get()
+    localProperties.load(contents.inputStream())
 }
 
 android {
@@ -13,7 +22,9 @@ android {
         minSdk = 24
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "BASE_URL", "\"https://event-api.dicoding.dev/\"")
+
+        val baseUrl: String = localProperties.getProperty("BASE_URL") ?: "https://api.github.com/"
+        buildConfigField("String", "BASE_URL", "\"$baseUrl\"")
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
