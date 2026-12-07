@@ -1,4 +1,4 @@
-package com.example.firstsubmissionexpert.favorite.utils.di
+package com.example.firstsubmissionexpert.favorite.di
 
 import com.example.firstsubmissionexpert.favorite.data.datasource.FavoriteLocalDatasource
 import com.example.firstsubmissionexpert.favorite.data.datasource.implement.FavoriteLocalDatasourceImplement

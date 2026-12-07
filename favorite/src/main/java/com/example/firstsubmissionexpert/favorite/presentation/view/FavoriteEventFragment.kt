@@ -11,7 +11,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.firstsubmissionexpert.favorite.databinding.FragmentFavoriteEventBinding
 import com.example.firstsubmissionexpert.favorite.presentation.viewmodel.FavoriteEventViewmodel
-import com.example.firstsubmissionexpert.favorite.utils.di.favoriteModule
+import com.example.firstsubmissionexpert.favorite.di.favoriteModule
 import com.example.firstsubmissionexpert.presentation.home.view.MainActivity
 import com.example.firstsubmissionexpert.presentation.home.view.adapter.EventAdapter
 import kotlinx.coroutines.launch
