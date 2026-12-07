@@ -11,15 +11,16 @@ class FavoriteRepositoryImplement(private val favoriteLocalDatasource: FavoriteL
         return favoriteLocalDatasource.getAllFavorite()
     }
 
-    override suspend fun insertFavorite(data: EventDataEntity) {
-        favoriteLocalDatasource.insertFavorite(data)
-    }
-
-    override suspend fun deleteFavorite(data: EventDataEntity) {
-        favoriteLocalDatasource.deleteFavorite(data)
-    }
-
-    override fun isFavorite(id: Int): Flow<Boolean> {
-        return favoriteLocalDatasource.isFavorite(id)
-    }
+    // This function bellow is switch to DetailLocalDatasource in app module
+//    override suspend fun insertFavorite(data: EventDataEntity) {
+//        favoriteLocalDatasource.insertFavorite(data)
+//    }
+//
+//    override suspend fun deleteFavorite(data: EventDataEntity) {
+//        favoriteLocalDatasource.deleteFavorite(data)
+//    }
+//
+//    override fun isFavorite(id: Int): Flow<Boolean> {
+//        return favoriteLocalDatasource.isFavorite(id)
+//    }
 }

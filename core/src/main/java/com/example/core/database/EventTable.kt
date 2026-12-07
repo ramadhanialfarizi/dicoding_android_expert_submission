@@ -1,8 +1,8 @@
-package com.example.firstsubmissionexpert.favorite.utils.database
+package com.example.core.database
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.example.firstsubmissionexpert.favorite.utils.Constant
+import com.example.core.Constant
 
 @Entity(tableName = Constant.TABLE_NAME)
 data class EventTable(

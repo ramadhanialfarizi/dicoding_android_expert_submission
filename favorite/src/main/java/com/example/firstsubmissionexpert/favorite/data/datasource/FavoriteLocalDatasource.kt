@@ -6,9 +6,10 @@ import kotlinx.coroutines.flow.Flow
 interface FavoriteLocalDatasource {
     fun getAllFavorite(): Flow<List<EventDataEntity>>
 
-    suspend fun insertFavorite(data: EventDataEntity)
-
-    suspend fun deleteFavorite(data: EventDataEntity)
-
-    fun isFavorite(id: Int): Flow<Boolean>
+    // This function bellow is switch to DetailLocalDatasource in app module
+//    suspend fun insertFavorite(data: EventDataEntity)
+//
+//    suspend fun deleteFavorite(data: EventDataEntity)
+//
+//    fun isFavorite(id: Int): Flow<Boolean>
 }

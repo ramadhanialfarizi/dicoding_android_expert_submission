@@ -7,7 +7,7 @@ import com.example.firstsubmissionexpert.favorite.domain.repository.FavoriteRepo
 import com.example.firstsubmissionexpert.favorite.domain.usecase.FavoriteUsecase
 import com.example.firstsubmissionexpert.favorite.domain.usecase.implementation.FavoriteUsecaseImplement
 import com.example.firstsubmissionexpert.favorite.presentation.viewmodel.FavoriteEventViewmodel
-import com.example.firstsubmissionexpert.favorite.utils.database.AppDatabase
+import com.example.core.database.AppDatabase
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
 

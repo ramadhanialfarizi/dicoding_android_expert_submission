@@ -1,4 +1,4 @@
-package com.example.firstsubmissionexpert.favorite.utils
+package com.example.core
 
 object Constant {
     const val TABLE_NAME: String = "favorite_event"

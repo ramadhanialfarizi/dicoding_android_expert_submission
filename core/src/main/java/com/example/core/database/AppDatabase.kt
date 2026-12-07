@@ -1,10 +1,9 @@
-package com.example.firstsubmissionexpert.favorite.utils.database
+package com.example.core.database
 
 import android.content.Context
 import androidx.room.Database
 import androidx.room.RoomDatabase
-import com.example.core.database.DatabaseFactory
-import com.example.firstsubmissionexpert.favorite.utils.Constant
+import com.example.core.Constant
 
 @Database(entities = [EventTable::class], version = 1, exportSchema = false)
 abstract class AppDatabase: RoomDatabase() {

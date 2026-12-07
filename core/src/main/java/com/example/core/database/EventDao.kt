@@ -1,11 +1,11 @@
-package com.example.firstsubmissionexpert.favorite.utils.database
+package com.example.core.database
 
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import com.example.firstsubmissionexpert.favorite.utils.Constant
+import com.example.core.Constant
 import kotlinx.coroutines.flow.Flow
 
 @Dao
