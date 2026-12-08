@@ -2,12 +2,11 @@ package com.example.firstsubmissionexpert.presentation.detail.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.firstsubmissionexpert.domain.entity.detail.DetailEventDataEntity
 import com.example.firstsubmissionexpert.domain.entity.detail.DetailEventEntity
 import com.example.firstsubmissionexpert.domain.entity.list.EventDataEntity
 import com.example.firstsubmissionexpert.domain.usecase.DetailEventUsecase
-import com.example.firstsubmissionexpert.domain.usecase.ListEventUsecase
 import com.example.firstsubmissionexpert.presentation.detail.model.DetailEventState
-import com.example.firstsubmissionexpert.presentation.home.model.OldEventState
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.disposables.CompositeDisposable
 import io.reactivex.rxjava3.kotlin.addTo
@@ -22,7 +21,6 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx3.rxSingle
@@ -105,22 +103,7 @@ class DetailViewmodel(
     }
 
     fun toggleFavorite(detail: DetailEventEntity) {
-        val eventEntity = EventDataEntity(
-            id = detail.data?.id,
-            name = detail.data?.name,
-            summary = detail.data?.summary,
-            description = detail.data?.description,
-            imageLogo = detail.data?.imageLogo,
-            mediaCover = detail.data?.mediaCover,
-            category = detail.data?.category,
-            ownerName = detail.data?.ownerName,
-            cityName = detail.data?.cityName,
-            quota = detail.data?.quota,
-            registrants = detail.data?.registrants,
-            beginTime = detail.data?.beginTime,
-            endTime = detail.data?.endTime,
-            link = detail.data?.link,
-        )
+        val eventEntity = detail.data?.toEventDataEntity() ?: return
 
         if (_isFavorite.value) {
             deleteFavorite(eventEntity)
@@ -128,4 +111,21 @@ class DetailViewmodel(
             addToFavorite(eventEntity)
         }
     }
+
+    private fun DetailEventDataEntity.toEventDataEntity(): EventDataEntity = EventDataEntity(
+        id = id,
+        name = name,
+        summary = summary,
+        description = description,
+        imageLogo = imageLogo,
+        mediaCover = mediaCover,
+        category = category,
+        ownerName = ownerName,
+        cityName = cityName,
+        quota = quota,
+        registrants = registrants,
+        beginTime = beginTime,
+        endTime = endTime,
+        link = link
+    )
 }

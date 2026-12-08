@@ -126,10 +126,16 @@ class DetailActivity : AppCompatActivity() {
             tvEventQuota.text = getString(R.string.event_quota, remainingQuota)
 
             tvEventSummary.text = data.summary.orEmpty()
-            tvEventDescription.text = HtmlCompat.fromHtml(
+
+            val descriptionText = data.description.orEmpty()
+            tvEventDescription.text = if(descriptionText.isNotBlank()) {
+                HtmlCompat.fromHtml(
                 data.description.orEmpty(),
                 HtmlCompat.FROM_HTML_MODE_COMPACT,
-            )
+                )
+            } else {
+                "-"
+            }
 
             btnOpenLink.setOnClickListener {
                 data.link?.let { url ->

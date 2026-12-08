@@ -13,7 +13,8 @@ class ListEventRepositoryImplement(private val listEventDatasource: ListEventDat
     ): ListEventEntity {
         try {
             val response = listEventDatasource.getEventList(
-                active = 1
+                active = active,
+                search = search
             )
 
             val resultEntity = mutableListOf<EventDataEntity>()

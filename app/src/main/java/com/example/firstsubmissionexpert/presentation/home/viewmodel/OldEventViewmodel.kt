@@ -2,7 +2,7 @@ package com.example.firstsubmissionexpert.presentation.home.viewmodel
 
 import androidx.lifecycle.ViewModel
 import com.example.firstsubmissionexpert.domain.usecase.ListEventUsecase
-import com.example.firstsubmissionexpert.presentation.home.model.OldEventState
+import com.example.firstsubmissionexpert.presentation.home.model.ListEventState
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.disposables.CompositeDisposable
 import io.reactivex.rxjava3.schedulers.Schedulers
@@ -15,8 +15,8 @@ import io.reactivex.rxjava3.kotlin.subscribeBy
 import kotlinx.coroutines.rx3.rxSingle
 
 class OldEventViewmodel(private val listEventUsecase: ListEventUsecase) : ViewModel() {
-    private val _listEventState = MutableStateFlow(OldEventState())
-    val listEventState: StateFlow<OldEventState> = _listEventState.asStateFlow()
+    private val _listEventState = MutableStateFlow(ListEventState())
+    val listEventState: StateFlow<ListEventState> = _listEventState.asStateFlow()
 
     private val disposables = CompositeDisposable()
 
