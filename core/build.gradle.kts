@@ -26,8 +26,11 @@ android {
         val baseUrl: String = localProperties.getProperty("BASE_URL") ?: "https://api.github.com/"
         buildConfigField("String", "BASE_URL", "\"$baseUrl\"")
 
-        val SecurePrefKey: String = localProperties.getProperty("PREF_KEY") ?: "xxx"
-        buildConfigField("String", "PREF_KEY", "\"$SecurePrefKey\"")
+        val hostName: String = localProperties.getProperty("HOST_NAME") ?: "xxx"
+        buildConfigField("String", "HOST_NAME", "\"$hostName\"")
+
+        val prefKey: String = localProperties.getProperty("PREF_KEY") ?: "xxx"
+        buildConfigField("String", "PREF_KEY", "\"$prefKey\"")
 
         val dbKey: String = localProperties.getProperty("DB_KEY") ?: "xxx"
         buildConfigField("String", "DB_KEY", "\"$dbKey\"")
