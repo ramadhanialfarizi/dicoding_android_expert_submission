@@ -25,6 +25,9 @@ android {
 
         val baseUrl: String = localProperties.getProperty("BASE_URL") ?: "https://api.github.com/"
         buildConfigField("String", "BASE_URL", "\"$baseUrl\"")
+
+        val SecurePrefKey: String = localProperties.getProperty("SECURE_PREF_KEY") ?: "xxx"
+        buildConfigField("String", "SECURE_PREF_KEY", "\"$SecurePrefKey\"")
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -71,4 +74,10 @@ dependencies {
 
     // koin
     implementation(libs.koin.android)
+
+    // Encryption (Jetpack security)
+    implementation(libs.androidx.security.crypto)
+
+    // Encryption (Secure Preference)
+    implementation(libs.secure.preferences.lib)
 }
