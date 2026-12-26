@@ -9,7 +9,10 @@ orbs:
 # See: https://circleci.com/docs/guides/orchestrate/jobs-steps/#jobs-overview & https://circleci.com/docs/reference/configuration-reference/#jobs
 jobs:
   build:
-    executor: android/android
+    executor:
+      name: android/android-docker
+      resource-class: medium
+      tag: "2024.01.1"
     steps:
       - checkout
       - restore_cache:
