@@ -26,8 +26,11 @@ android {
         val baseUrl: String = localProperties.getProperty("BASE_URL") ?: "https://api.github.com/"
         buildConfigField("String", "BASE_URL", "\"$baseUrl\"")
 
-        val SecurePrefKey: String = localProperties.getProperty("SECURE_PREF_KEY") ?: "xxx"
-        buildConfigField("String", "SECURE_PREF_KEY", "\"$SecurePrefKey\"")
+        val SecurePrefKey: String = localProperties.getProperty("PREF_KEY") ?: "xxx"
+        buildConfigField("String", "PREF_KEY", "\"$SecurePrefKey\"")
+
+        val dbKey: String = localProperties.getProperty("DB_KEY") ?: "xxx"
+        buildConfigField("String", "DB_KEY", "\"$dbKey\"")
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -80,4 +83,8 @@ dependencies {
 
     // Encryption (Secure Preference)
     implementation(libs.secure.preferences.lib)
+
+    // SQLCipher
+    implementation(libs.android.database.sqlcipher)
+    implementation(libs.androidx.sqlite.ktx)
 }

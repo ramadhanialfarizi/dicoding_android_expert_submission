@@ -43,7 +43,7 @@ class SharedPref(context: Context) {
             EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
         )
     } else {
-        SecurePreferences(context, BuildConfig.SECURE_PREF_KEY, PREF_NAME)
+        SecurePreferences(context, BuildConfig.PREF_KEY, PREF_NAME)
     }
 
     fun setDarkTheme(status: Boolean) {
