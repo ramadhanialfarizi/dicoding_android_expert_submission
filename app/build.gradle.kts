@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -29,6 +30,11 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
+    buildFeatures {
+        viewBinding = true
+    }
+    dynamicFeatures += setOf(":favorite")
 }
 
 dependencies {
@@ -40,4 +46,27 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+
+    // from module core
+    implementation(project(":core"))
+
+    // RxKotlin
+    implementation(libs.rxjava)
+    implementation(libs.rxandroid)
+    implementation(libs.rxkotlin)
+    implementation(libs.kotlinx.coroutines.rx3)
+
+    // Koin
+    implementation(libs.koin.android)
+
+    // Moshi
+    implementation(libs.converter.moshi)
+    implementation(libs.moshi.kotlin)
+    ksp(libs.moshi.kotlin.codegen)
+
+    // Glide
+    implementation(libs.glide)
+
+    // Play Feature Delivery
+    implementation(libs.play.feature.delivery.ktx)
 }

@@ -1,3 +1,19 @@
 <resources>
     <string name="app_name">FirstSubmissionExpert</string>
+    <string name="event_owner">Penyelenggara: %1$s</string>
+    <string name="event_city">Kota: %1$s</string>
+    <string name="event_time">Waktu: %1$s - %2$s</string>
+    <string name="event_quota">Sisa Kuota: %1$d</string>
+    <string name="summary_header">Ringkasan Event</string>
+    <string name="description_header">Deskripsi Event</string>
+    <string name="open_link">Buka Link Event</string>
+    <string name="event_cover">Event Cover</string>
+    <string name="detail_event">Detail Event</string>
+    <string name="title_favorite">Favorite</string>
+    <string name="add_to_favorite">Tambah ke Favorit</string>
+    <string name="remove_from_favorite">Hapus dari Favorit</string>
+    <string name="title_settings">Pengaturan</string>
+    <string name="dark_mode">Mode Gelap</string>
+    <string name="dark_mode_enabled">Mode gelap aktif</string>
+    <string name="light_mode_enabled">Mode terang aktif</string>
 </resources>

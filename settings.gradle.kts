@@ -24,4 +24,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "FirstSubmissionExpert"
 include(":app")
- 
+include(":core")
+include(":favorite")
