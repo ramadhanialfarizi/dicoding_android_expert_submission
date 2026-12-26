@@ -11,7 +11,7 @@ jobs:
   build:
     executor:
       name: android/android-docker
-      resource-class: medium
+      resource-class: large
       tag: "2024.01.1"
     steps:
       - checkout
@@ -35,7 +35,7 @@ jobs:
           path: app/build/reports
           destination: reports
       - run:
-          name: Run Tests
+          name: Run Tests & Lint
           command: ./gradlew lint test
       - store_test_results:
           path: app/build/test-results
