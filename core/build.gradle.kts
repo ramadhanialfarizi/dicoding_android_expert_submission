@@ -22,6 +22,7 @@ android {
         minSdk = 24
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles("consumer-rules.pro")
 
         val baseUrl: String = localProperties.getProperty("BASE_URL") ?: "https://api.github.com/"
         buildConfigField("String", "BASE_URL", "\"$baseUrl\"")
