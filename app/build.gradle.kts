@@ -1,3 +1,5 @@
+import org.gradle.kotlin.dsl.debugImplementation
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
@@ -77,4 +79,7 @@ dependencies {
 
     // Play Feature Delivery
     implementation(libs.play.feature.delivery.ktx)
+
+    // LeakCanary
+    debugImplementation (libs.squareup.leakcanary.android)
 }
