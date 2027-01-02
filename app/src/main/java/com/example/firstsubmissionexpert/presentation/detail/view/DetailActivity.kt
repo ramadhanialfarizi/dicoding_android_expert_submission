@@ -15,12 +15,12 @@ import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.bumptech.glide.Glide
 import com.example.firstsubmissionexpert.R
 import com.example.firstsubmissionexpert.databinding.ActivityDetailBinding
 import com.example.firstsubmissionexpert.domain.entity.detail.DetailEventDataEntity
 import com.example.firstsubmissionexpert.domain.entity.detail.DetailEventEntity
 import com.example.firstsubmissionexpert.presentation.detail.viewmodel.DetailViewmodel
+import com.example.firstsubmissionexpert.utils.loadImage
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.koin.core.parameter.parametersOf
@@ -112,9 +112,7 @@ class DetailActivity : AppCompatActivity() {
     private fun bindDetailData(data: DetailEventDataEntity) {
         binding.apply {
             val imageUrl = if (!data.mediaCover.isNullOrEmpty()) data.mediaCover else data.imageLogo
-            Glide.with(this@DetailActivity)
-                .load(imageUrl)
-                .into(ivEventMediaCover)
+            ivEventMediaCover.loadImage(imageUrl)
 
             tvEventName.text = data.name.orEmpty()
             tvEventCategory.text = data.category.orEmpty()

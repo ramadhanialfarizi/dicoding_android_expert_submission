@@ -5,9 +5,9 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.example.firstsubmissionexpert.databinding.ItemEventBinding
 import com.example.firstsubmissionexpert.domain.entity.list.EventDataEntity
+import com.example.firstsubmissionexpert.utils.loadImage
 
 class EventAdapter : ListAdapter<EventDataEntity, EventAdapter.EventViewHolder>(DIFF_CALLBACK) {
 
@@ -28,9 +28,7 @@ class EventAdapter : ListAdapter<EventDataEntity, EventAdapter.EventViewHolder>(
                 tvEventName.text = event.name
                 tvEventSummary.text = event.summary
 
-                Glide.with(itemView.context)
-                    .load(event.imageLogo)
-                    .into(ivEventLogo)
+                ivEventLogo.loadImage(event.imageLogo)
 
                 root.setOnClickListener {
                     onItemClick?.invoke(event)
