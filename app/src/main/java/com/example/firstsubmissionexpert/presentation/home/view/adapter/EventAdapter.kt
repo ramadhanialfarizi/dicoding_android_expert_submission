@@ -1,24 +1,17 @@
 package com.example.firstsubmissionexpert.presentation.home.view.adapter
 
-import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.firstsubmissionexpert.databinding.ItemEventBinding
 import com.example.firstsubmissionexpert.domain.entity.list.EventDataEntity
 
-class EventAdapter : RecyclerView.Adapter<EventAdapter.EventViewHolder>() {
+class EventAdapter : ListAdapter<EventDataEntity, EventAdapter.EventViewHolder>(DIFF_CALLBACK) {
 
-    private val eventList = mutableListOf<EventDataEntity>()
     var onItemClick: ((EventDataEntity) -> Unit)? = null
-
-    @SuppressLint("NotifyDataSetChanged")
-    fun submitList(list: List<EventDataEntity>) {
-        eventList.clear()
-        eventList.addAll(list)
-        notifyDataSetChanged()
-    }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): EventViewHolder {
         val binding = ItemEventBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -26,10 +19,8 @@ class EventAdapter : RecyclerView.Adapter<EventAdapter.EventViewHolder>() {
     }
 
     override fun onBindViewHolder(holder: EventViewHolder, position: Int) {
-        holder.bind(eventList[position])
+        holder.bind(getItem(position))
     }
-
-    override fun getItemCount(): Int = eventList.size
 
     inner class EventViewHolder(private val binding: ItemEventBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(event: EventDataEntity) {
@@ -45,6 +36,16 @@ class EventAdapter : RecyclerView.Adapter<EventAdapter.EventViewHolder>() {
                     onItemClick?.invoke(event)
                 }
             }
+        }
+    }
+
+    companion object {
+        private val DIFF_CALLBACK = object : DiffUtil.ItemCallback<EventDataEntity>() {
+            override fun areItemsTheSame(oldItem: EventDataEntity, newItem: EventDataEntity): Boolean =
+                oldItem.id == newItem.id
+
+            override fun areContentsTheSame(oldItem: EventDataEntity, newItem: EventDataEntity): Boolean =
+                oldItem == newItem
         }
     }
 }
